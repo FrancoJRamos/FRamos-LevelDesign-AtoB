@@ -91,8 +91,6 @@ public class GAME1304PlayerController : MonoBehaviour
     private Footsteps footsteps;
     public bool crouchToggle = false;
 
-    public PhysicMaterial possessedPhysMat;
-    public PhysicMaterial unpossessedPhysMat;
 
     [Space(5)]
 
@@ -761,8 +759,7 @@ public class GAME1304PlayerController : MonoBehaviour
     void Update()
     {
 
-        if (!isPossessed)
-            return;
+        
         //Debug.Log("Last y:" + lastYValue);
         //Debug.Log("Current y:" + transform.position.y);
         //TODO: replace with the real deal later        
@@ -1257,10 +1254,6 @@ public class GAME1304PlayerController : MonoBehaviour
         
         gameObject.layer = LayerMask.NameToLayer("Entity");
         PlayerCamera.enabled = true;
-        (GetComponent<Collider>()).material = possessedPhysMat;
-        //playerRB.angularVelocity = Vector3.zero;
-        
-
     }
 
     public void disPossessMe()
@@ -1270,9 +1263,6 @@ public class GAME1304PlayerController : MonoBehaviour
         isPossessed = false;
         gameObject.layer = LayerMask.NameToLayer("Default");
         //PlayerCamera.tag = "MainCamera";
-        (GetComponent<Collider>()).material = unpossessedPhysMat;
-        //playerRB.angularVelocity = Vector3.zero;
-        
     }
 
 
@@ -1283,8 +1273,6 @@ public class GAME1304PlayerController : MonoBehaviour
 
     private void FixedUpdate()
      {
-        if (!isPossessed)
-            return;
         if(applyJumpForce)
         {
             currentJumpTimer += Time.deltaTime;
@@ -1518,9 +1506,12 @@ public class GAME1304PlayerController : MonoBehaviour
                     //TODO: replace this with a more robust damage model based on height
                     if (collision.gameObject.GetComponent<PaddedSurfaceBehavior>() == null)
                         takeDamage(health, signalTypes.scriptedDamage);
+                    
                 }
-                
 
+
+                
+                SetFallApex(lastYValue);
                 
                 currentNormal = groundedCast.normal;
                 groundAngle = Vector3.Angle(transform.forward, currentNormal);
@@ -1556,15 +1547,15 @@ public class GAME1304PlayerController : MonoBehaviour
                 }
 
 
+            SetFallApex(lastYValue);
+            currentNormal = groundedCast.normal;
+            groundAngle = Vector3.Angle(transform.forward, currentNormal);
 
-                currentNormal = groundedCast.normal;
-                groundAngle = Vector3.Angle(transform.forward, currentNormal);
-
-                //Debug.Log("Is grounded");
-                isGrounded = true;
-                jumpsRemaining = jumpCount;
-                isJumping = false;
-                isFalling = false;
+            //Debug.Log("Is grounded");
+            isGrounded = true;
+            jumpsRemaining = jumpCount;
+            isJumping = false;
+            isFalling = false;
 
         
         }
