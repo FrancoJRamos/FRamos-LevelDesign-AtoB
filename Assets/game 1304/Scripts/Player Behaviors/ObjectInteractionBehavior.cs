@@ -402,7 +402,7 @@ public class ObjectInteractionBehavior : MonoBehaviour
                 }
                 else
                 {
-                    if (ladderInfo.enabled)
+                    if (ladderInfo.isEnabled)
                     {
                         currentInteractMode = interactionType.ladder;
                         interactString = ladderInfo.interactLabel;
@@ -598,7 +598,8 @@ public class ObjectInteractionBehavior : MonoBehaviour
                         if (playerController.getCurrentLocomotionMode() == locomotionType.climbing)
                             playerController.dropFromLadder();
                         else
-                            playerController.mountLadder(ladderInfo);
+                            if(ladderInfo.isEnabled)
+                                playerController.mountLadder(ladderInfo);
                         break;
 
                 }
